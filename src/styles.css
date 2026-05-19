@@ -5,15 +5,17 @@
   --accent: #7dd3fc;
 }
 
-html,body,#app{height:100%;}
+html,body{min-height:100%;}
 body{
   margin:0;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   background: linear-gradient(180deg,var(--bg),#071028);
   color: #e6eef8;
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   justify-content:center;
+  padding: 32px 0;
+  box-sizing: border-box;
 }
 
 #app{
@@ -21,11 +23,39 @@ body{
   padding:28px;
   border-radius:10px;
   box-shadow: 0 6px 24px rgba(2,6,23,0.6);
-  width: 90vw;
+  width: min(90vw, 900px);
+}
+
+#app h1{
+  margin:0 0 6px;
+  font-size:1.6rem;
+}
+
+#app h2{
+  margin:0 0 20px;
+  font-size:1rem;
+  font-weight:400;
+  color: var(--muted);
 }
 
 a{color:var(--accent);}
 
-#chart {
-  width: 50%;
+/* Each chart sits in its own block, stacked vertically */
+.chart-block + .chart-block{
+  margin-top:40px;
+  padding-top:32px;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+
+/* Parent of the canvas: gives the responsive chart a height to fill */
+.chart-wrap{
+  position: relative;
+  height: 420px;
+}
+
+.source{
+  margin:14px 0 0;
+  font-size:0.8rem;
+  color: var(--muted);
+  font-style: italic;
 }
